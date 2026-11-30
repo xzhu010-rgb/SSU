@@ -8,4 +8,4 @@ Serve this repository root over HTTP (for example, `python3 -m http.server 8765`
 
 The app runs processing and edits in the browser. It supports conversation-style milestone proposals, spreadsheet import/export, and local document text extraction. PDF scans without a text layer are not OCR-processed.
 
-Third-party browser libraries are under `dist/vendor/`; see `THIRD_PARTY.txt` for licenses.
+Third-party browser libraries are under `vendor/`; see `THIRD_PARTY.txt` for licenses.
