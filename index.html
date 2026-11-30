@@ -3,8 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f36"><title>ADVENTURE · 中心启动工作台</title><meta name="description" content="HMM0602 临床试验中心启动工作台：对话识别日期、文件提取、Excel 导入编辑与导出。"><link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
 <body>
 <aside class="sidebar">
- <a class="brand" href="#overview"><span class="brand-icon">A<span></span></span><span>ADVENTURE<small>临床试验 · 中心启动</small></span></a>
- <div class="project-chip"><span class="project-icon">H</span><div><strong>HMM0602</strong><small>中心启动管理</small></div><span class="tag dark">SSU</span></div>
+ <a class="brand" href="#overview"><span>ADVENTURE<small>临床试验 · 中心启动</small></span></a>
  <div class="nav-label">工作空间</div>
  <nav id="nav"></nav>
  <div class="sidebar-bottom"><button class="agent-launch" data-action="toggle-agent"><span class="spark">✧</span><span><strong>Excel Agent</strong><small>说一句，更新工作表</small></span><span class="live-dot"></span></button><div class="workspace-foot"><span class="avatar small">SS</span><div>项目工作空间<small>当前浏览器保存</small></div><button class="icon-button" data-action="help" aria-label="使用说明">?</button></div></div>
@@ -12,15 +11,15 @@
 <div class="shell">
  <header class="topbar"><div class="breadcrumb"><span>项目</span><span>/</span><strong>HMM0602 · ADVENTURE</strong></div><div class="top-actions"><span class="source-badge"><span></span>Excel 已连接</span><button class="icon-button" data-action="help" aria-label="使用说明">?</button><span class="avatar">SS</span></div></header>
  <main id="main" aria-live="polite"><div class="loading"><span class="spinner"></span>正在读取 ADVENTURE 工作簿…</div></main>
+ <aside id="agent-panel" class="agent-panel" aria-label="Excel Agent 对话">
+  <div class="agent-header"><div class="agent-mark">✧</div><div><strong>Excel Agent</strong><small>对话更新 · 文件识别 · 进度分析</small></div></div>
+  <div class="agent-context"><span class="live-dot"></span><span id="agent-context-text">已连接中心启动 tracker</span><button class="text-button" data-action="clear-chat">新对话</button></div>
+  <div id="messages" class="messages" aria-live="polite"></div>
+  <div id="proposal-zone"></div>
+  <form id="chat-form" class="chat-composer"><textarea id="chat-input" rows="3" placeholder="例如：01中心的SIV已于2026年11月28日完成" aria-label="向 Excel Agent 发送消息"></textarea><div class="composer-bottom"><button type="button" class="attach-btn" data-action="attach" title="上传文件，识别中心、事项与日期"><span>＋</span> 上传材料</button><button class="send-btn" type="submit" aria-label="发送消息">发送</button></div><small>PDF / Word / Excel / TXT · 识别后确认写入</small></form>
+ </aside>
 </div>
 <button class="mobile-agent" data-action="toggle-agent">✧ Agent</button>
-<aside id="agent-panel" class="agent-panel" aria-label="Excel Agent 对话" hidden>
- <div class="agent-header"><div class="agent-mark">✧</div><div><strong>Excel Agent</strong><small>对话更新 · 文件识别 · 进度分析</small></div><button class="icon-button" data-action="toggle-agent" aria-label="关闭对话">×</button></div>
- <div class="agent-context"><span class="live-dot"></span><span id="agent-context-text">已连接中心启动 tracker</span><button class="text-button" data-action="clear-chat">新对话</button></div>
- <div id="messages" class="messages" aria-live="polite"></div>
- <div id="proposal-zone"></div>
- <form id="chat-form" class="chat-composer"><textarea id="chat-input" rows="3" placeholder="例如：01中心的SIV已于2026年11月28日完成" aria-label="向 Excel Agent 发送消息"></textarea><div class="composer-bottom"><button type="button" class="attach-btn" data-action="attach" title="上传文件，识别中心、事项与日期"><span>＋</span> 上传材料</button><button class="send-btn" type="submit" aria-label="发送消息">发送</button></div><small>PDF / Word / Excel / TXT · 识别后确认写入</small></form>
-</aside>
 <input id="excel-upload" type="file" accept=".xlsx" hidden><input id="agent-upload" type="file" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md" multiple hidden>
 <dialog id="modal"><div id="modal-content"></div></dialog><div id="toast" role="status"></div>
 <script src="vendor/xlsx.min.js"></script><script src="vendor/fflate.min.js"></script><script src="vendor/chart.min.js"></script><script src="core.js"></script><script src="excel.js"></script><script src="app.js"></script>
